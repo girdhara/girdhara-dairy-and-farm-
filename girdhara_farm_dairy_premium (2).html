@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Girdhara Farm & Dairy – ડાકાણા, તળાજા ખાતે ફાર્મ અને ડેરી ઉત્પાદનોની માહિતી તથા સંપર્ક.">
+  <meta name="theme-color" content="#173f2d">
+  <title>Girdhara Farm & Dairy | કુદરત સાથે જોડાયેલું જીવન</title>
+  <style>
+    :root{
+      --forest:#173f2d; --green:#2f704b; --sage:#dce9dc;
+      --cream:#faf8ef; --gold:#c99a52; --ink:#24352b; --muted:#657469;
+      --white:#fff; --line:#e6e9df; --shadow:0 18px 50px rgba(26,58,39,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Gujarati",sans-serif;line-height:1.7}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1160px,92%);margin:auto}
+    .topbar{background:var(--forest);color:#f3f5e9;font-size:13px;padding:8px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:10;background:rgba(250,248,239,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,63,45,.08)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--forest)}
+    .brand-mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sage);font-size:25px}
+    .brand-name{font-family:Georgia,serif;font-size:21px;font-weight:700;line-height:1.15}
+    .brand-sub{font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase}
+    .links{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600}
+    .links a:hover{color:var(--gold)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:11px 20px;font-weight:700;transition:.2s}
+    .nav-cta{background:var(--forest);color:white;font-size:13px}
+    .btn-primary{background:var(--gold);color:#1f2b20}
+    .btn-outline{border:1px solid rgba(255,255,255,.65);color:white}
+    .btn:hover,.nav-cta:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#143d2b 0%,#245c3e 58%,#497653 100%);color:white;padding:82px 0 88px}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+    .hero:before{width:520px;height:520px;right:-110px;top:-210px}
+    .hero:after{width:370px;height:370px;right:-35px;top:-135px}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+    .eyebrow{color:#e5c58f;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}
+    h1{font:700 clamp(42px,6vw,72px)/1.08 Georgia,serif;margin:14px 0 18px;letter-spacing:-1.5px}
+    .hero-copy{max-width:590px;color:#e7eee6;font-size:18px;margin:0 0 25px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-visual{min-height:355px;position:relative;display:grid;place-items:center}
+    .farm-card{width:min(100%,420px);min-height:330px;border-radius:28px;background:linear-gradient(145deg,#e9e4cf,#c8d7b9);box-shadow:0 28px 70px #09271855;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--forest);position:relative;overflow:hidden;border:8px solid rgba(255,255,255,.18)}
+    .farm-card:before{content:"";position:absolute;width:360px;height:180px;border-radius:50%;background:#91ae79;bottom:-95px;left:-40px;transform:rotate(-10deg)}
+    .farm-card:after{content:"";position:absolute;width:300px;height:140px;border-radius:50%;background:#789d68;bottom:-95px;right:-55px}
+    .cow-icon{font-size:105px;z-index:1;filter:drop-shadow(0 8px 6px #425d3440)}
+    .farm-card strong{z-index:1;font:700 28px Georgia,serif;letter-spacing:1px;margin-top:8px}
+    .farm-card span{z-index:1;font-size:12px;letter-spacing:3px;color:#476349}
+    .floating-note{position:absolute;bottom:16px;left:-8px;background:white;color:var(--forest);padding:12px 17px;border-radius:14px;box-shadow:var(--shadow);font-size:13px;font-weight:700}
+    section{padding:76px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    .kicker{font-size:12px;text-transform:uppercase;letter-spacing:2.5px;color:var(--gold);font-weight:800}
+    h2{font:700 clamp(30px,4vw,43px)/1.2 Georgia,serif;color:var(--forest);margin:8px 0 12px}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+    .about-art{min-height:330px;border-radius:26px;background:linear-gradient(145deg,#dce9dc,#f2e8d4);display:grid;place-items:center;position:relative;overflow:hidden}
+    .about-art .symbol{font-size:120px;filter:drop-shadow(0 12px 12px #355c3830)}
+    .about-art:after{content:"GROW • CARE • SHARE";position:absolute;bottom:24px;font-size:11px;letter-spacing:4px;color:#55745a;font-weight:800}
+    .about-copy h2{margin-top:0}
+    .about-copy p{color:var(--muted)}
+    .values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+    .value{padding:17px;background:white;border:1px solid var(--line);border-radius:16px}
+    .value b{display:block;color:var(--forest);margin:5px 0}
+    .value span{font-size:13px;color:var(--muted)}
+    .products{background:#eef3e9}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .product{background:white;border:1px solid #e4e9df;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(25,55,35,.05);transition:.2s}
+    .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-art{height:185px;display:grid;place-items:center;background:linear-gradient(135deg,#e2eddf,#f8f0df);font-size:76px}
+    .product-body{padding:22px}
+    .product h3{margin:0 0 7px;color:var(--forest);font:700 23px Georgia,serif}
+    .product p{margin:0;color:var(--muted);font-size:14px}
+    .product-link{display:inline-block;margin-top:15px;color:var(--green);font-weight:700;font-size:13px}
+    .note{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+    .contact-section{background:var(--forest);color:white}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .contact-section h2{color:white}
+    .contact-section p{color:#dce8dc}
+    .contact-card{background:#fff;color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 20px 55px #09271840}
+    .contact-row{display:flex;gap:13px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+    .contact-row:last-of-type{border-bottom:0}
+    .contact-icon{width:38px;height:38px;border-radius:12px;background:var(--sage);display:grid;place-items:center;flex-shrink:0}
+    .contact-row small{display:block;color:var(--muted)}
+    .contact-row b{color:var(--forest)}
+    .whatsapp{display:flex;margin-top:18px;background:#1fae60;color:white;border-radius:999px;padding:13px 18px;justify-content:center;font-weight:800}
+    footer{background:#102f22;color:#d7e3d8;padding:24px 0;text-align:center;font-size:13px}
+    footer span{color:#e3c18a}
+    @media(max-width:800px){
+      .links{gap:13px;font-size:12px}.nav-cta{display:none}
+      .hero{padding:60px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:30px}
+      .hero-visual{min-height:300px}.farm-card{min-height:290px}
+      section{padding:58px 0}.about-art{min-height:260px}
+    }
+    @media(max-width:560px){
+      .topbar .container{justify-content:center;text-align:center}
+      .nav{align-items:flex-start;flex-direction:column;gap:10px}
+      .links{width:100%;justify-content:space-between;gap:8px;font-size:12px}
+      .brand-name{font-size:19px}
+      .hero-copy{font-size:16px}
+      .values,.product-grid{grid-template-columns:1fr}
+      .product-art{height:150px}
+      .floating-note{left:0;bottom:0}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>🌿 કુદરત સાથે જોડાયેલું જીવન</span><span>ડાકાણા • તળાજા • ભાવનગર, ગુજરાત</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Girdhara Farm and Dairy home">
+        <span class="brand-mark">🌱</span>
+        <span><span class="brand-name">Girdhara Farm & Dairy</span><br><span class="brand-sub">Farm • Dairy • Natural</span></span>
+      </a>
+      <nav class="links" aria-label="મુખ્ય મેનુ">
+        <a href="#home">હોમ</a><a href="#about">અમારા વિશે</a><a href="#products">ઉત્પાદનો</a><a href="#contact">સંપર્ક</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/918690510852" target="_blank" rel="noopener">WhatsApp સંપર્ક ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Welcome to Girdhara</div>
+          <h1>કુદરતની નજીક,<br>પરિવારની સાથે.</h1>
+          <p class="hero-copy">Girdhara Farm & Dairy માં આપનું સ્વાગત છે. ફાર્મ અને ડેરી ઉત્પાદનોની માહિતી માટે આપનો વિશ્વાસુ સંપર્ક.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#products">ઉત્પાદનો જુઓ</a>
+            <a class="btn btn-outline" href="#contact">અમારો સંપર્ક કરો</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="farm-card">
+            <div class="cow-icon">🐄</div>
+            <strong>Girdhara</strong>
+            <span>FARM & DAIRY</span>
+          </div>
+          <div class="floating-note">🌾 પરિવાર સાથે ફાર્મની સફર</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-art"><div class="symbol">🌳</div></div>
+        <div class="about-copy">
+          <div class="kicker">અમારી ઓળખ</div>
+          <h2>અમારા વિશે</h2>
+          <p>Girdhara Farm & Dairy માં આપનું હાર્દિક સ્વાગત છે. અમારો હેતુ ખેતર અને ડેરી સાથે જોડાયેલા ઉત્પાદનોની માહિતી ગ્રાહકો સુધી સરળતાથી પહોંચાડવાનો છે.</p>
+          <p>ગુણવત્તા, વિશ્વાસ અને પ્રાકૃતિક જીવનશૈલી અમારી પ્રાથમિકતા છે. ઉત્પાદનની ઉપલબ્ધતા અને ભાવ જાણવા અમારો સીધો સંપર્ક કરો.</p>
+          <div class="values">
+            <div class="value"><span>🥛</span><b>ડેરી ઉત્પાદનો</b><span>દૈનિક ઉપયોગ માટે</span></div>
+            <div class="value"><span>🌿</span><b>કુદરતી અભિગમ</b><span>ખેતર સાથે જોડાણ</span></div>
+            <div class="value"><span>🤝</span><b>વિશ્વાસ</b><span>ગ્રાહક સેવા અને સંપર્ક</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">અમારી પસંદગી</div>
+          <h2>અમારા ઉત્પાદનો</h2>
+          <p>ઉપલબ્ધતા, પેકિંગ અને ભાવની માહિતી માટે WhatsApp પર પૂછપરછ કરો.</p>
+        </div>
+        <div class="product-grid">
+          <article class="product"><div class="product-art">🥛</div><div class="product-body"><h3>શુદ્ધ દૂધ</h3><p>દૂધની ઉપલબ્ધતા અને ભાવ જાણવા સીધો સંપર્ક કરો.</p><a class="product-link" href="https://wa.me/918690510852?text=નમસ્તે%2C%20દૂધની%20માહિતી%20જોઈએ.">માહિતી મેળવો ↗</a></div></article>
+          <article class="product"><div class="product-art">🧈</div><div class="product-body"><h3>ઘી</h3><p>ઘીના પેકિંગ અને ઉપલબ્ધતા અંગે માહિતી માટે સંપર્ક કરો.</p><a class="product-link" href="https://wa.me/918690510852?text=નમસ્તે%2C%20ઘીની%20માહિતી%20જોઈએ.">માહિતી મેળવો ↗</a></div></article>
+          <article class="product"><div class="product-art">🥣</div><div class="product-body"><h3>અન્ય ડેરી ઉત્પાદનો</h3><p>હાલમાં ઉપલબ્ધ ઉત્પાદનોની માહિતી માટે અમને પૂછો.</p><a class="product-link" href="https://wa.me/918690510852?text=નમસ્તે%2C%20ડેરી%20ઉત્પાદનોની%20માહિતી%20જોઈએ.">માહિતી મેળવો ↗</a></div></article>
+        </div>
+        <p class="note">નોંધ: ઉત્પાદનોની ઉપલબ્ધતા અને ભાવ સમય પ્રમાણે બદલાઈ શકે છે.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="kicker">સંપર્કમાં રહો</div>
+          <h2>તમારી પૂછપરછનું સ્વાગત છે.</h2>
+          <p>ઓર્ડર, ભાવ અને ઉપલબ્ધતા અંગે વધુ માહિતી માટે અમને WhatsApp પર મેસેજ કરો અથવા ફોન કરો.</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-row"><span class="contact-icon">📍</span><div><small>સરનામું</small><b>ડાકાણા, તા. તળાજા,<br>જિ. ભાવનગર, ગુજરાત</b></div></div>
+          <div class="contact-row"><span class="contact-icon">📱</span><div><small>મોબાઇલ / WhatsApp</small><b>8690510852</b></div></div>
+          <a class="whatsapp" href="https://wa.me/918690510852?text=નમસ્તે%20Girdhara%20Farm%20%26%20Dairy" target="_blank" rel="noopener">WhatsApp પર મેસેજ કરો ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year"></span> Girdhara Farm & Dairy. સર્વ હક્ક સુરક્ષિત.</div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -655,3 +655,4 @@ showToast('Apps Script કોડ કોપી થયો!');
 </script>
 </body>
 </html>
+<a href="admin.html">Admin Login</a>

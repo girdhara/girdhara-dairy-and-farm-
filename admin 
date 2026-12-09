@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Girdhara Farm & Dairy — Admin Panel</title>
+<script src="[suspicious link removed]"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+body {
+font-family: 'Noto Sans Gujarati', 'Inter', system-ui, -apple-system, sans-serif;
+background-color: #faf8f3;
+color: #1f2937;
+}
+.glass-card {
+background: #ffffff;
+border: 1px solid #e7e2d8;
+box-shadow: 0 4px 20px rgba(20, 48, 34, 0.05);
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+​<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg transition-all duration-300"></div>
+​<!-- LOGIN VIEW -->
+<main id="login-view" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-[#f4efe4] via-[#faf8f3] to-[#eef5ef]">
+<div class="glass-card w-full max-w-md rounded-2xl p-6 sm:p-8">
+<div class="flex items-center gap-3 mb-6">
+<div class="h-12 w-12 rounded-xl bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-2.5 3-5 5.5-5 9a5 5 0 0010 0c0-3.5-2.5-6-5-9z" />
+<path stroke-linecap="round" stroke-linejoin="round" d="M9.5 14.5c.5 1 1.5 1.5 2.5 1.5" />
+</svg>
+</div>
+<div>
+<h1 class="text-xl font-bold text-emerald-950">ગિરધરા ફાર્મ એન્ડ ડેરી</h1>
+<p class="text-xs text-stone-500">Girdhara Farm &amp; Dairy — Admin Login</p>
+</div>
+</div>
+​<form id="login-form" class="space-y-4">
+<div>
+<label for="login-username" class="block text-sm font-medium text-stone-700 mb-1">Admin Username</label>
+<input id="login-username" type="text" required autocomplete="username" placeholder="admin"
+class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20" />
+</div>
+​<div>
+<label for="login-password" class="block text-sm font-medium text-stone-700 mb-1">Password</label>
+<div class="relative">
+<input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
+class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 pr-16 text-sm focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20" />
+<button type="button" id="toggle-password-btn" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-emerald-800 hover:text-emerald-950 px-2 py-1">
+જુઓ
+</button>
+</div>
+</div>
+​<div id="login-error" class="hidden rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700"></div>
+​<button type="submit" class="w-full rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-2.5 text-sm transition cursor-pointer">
+લોગિન કરો (Sign In)
+</button>
+</form>
+​<div class="mt-5 rounded-xl bg-amber-50 border border-amber-200/80 p-3 text-xs text-amber-900 space-y-1">
+<div class="font-semibold">ડિફોલ્ટ ડેમો લોગિન (Default Demo):</div>
+<div>Username: <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">admin</code>  |  Password: <code class="bg-white/80 px-1.5 py-0.5 rounded font-mono">girdhara123</code></div>
+<div class="text-[11px] text-amber-800/90">GitHub પર અપલોડ કરતા પહેલા નીચે કોડમાં પાસવર્ડ બદલી લેવો.</div>
+</div>
+</div>
+</main>
+​<!-- DASHBOARD VIEW -->
+<div id="dashboard-view" class="hidden flex-1 flex flex-col">
+<!-- Top Bar -->
+<header class="sticky top-0 z-30 bg-emerald-950 text-white border-b border-emerald-900">
+<div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="h-9 w-9 rounded-lg bg-emerald-800 text-amber-300 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-2.5 3-5 5.5-5 9a5 5 0 0010 0c0-3.5-2.5-6-5-9z" />
+</svg>
+</div>
+<div class="truncate">
+<div class="font-bold text-sm sm:text-base truncate">ગિરધરા ફાર્મ એન્ડ ડેરી — Admin</div>
+<div id="api-status-badge" class="text-[11px] text-emerald-200 truncate">સ્થાનિક મોડ (Local Mode)</div>
+</div>
+</div>
+​<div class="flex items-center gap-2 shrink-0">
+<button type="button" id="sync-btn" class="rounded-lg bg-emerald-800 hover:bg-emerald-700 px-3 py-1.5 text-xs font-medium transition cursor-pointer">
+Sync API
+</button>
+<button type="button" id="logout-btn" class="rounded-lg bg-red-600/90 hover:bg-red-700 px-3 py-1.5 text-xs font-medium transition cursor-pointer">
+લોગઆઉટ
+</button>
+</div>
+</div>
+</header>
+​<!-- Main Container -->
+<div class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+​<!-- KPI Cards -->
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+<div class="glass-card rounded-2xl p-4">
+<div class="text-xs text-stone-500">કુલ ઉત્પાદનો (Products)</div>
+<div id="kpi-total-products" class="text-2xl font-bold text-emerald-950 mt-1">0</div>
+</div>
+<div class="glass-card rounded-2xl p-4">
+<div class="text-xs text-stone-500">ઉપલબ્ધ (In Stock)</div>
+<div id="kpi-in-stock" class="text-2xl font-bold text-emerald-700 mt-1">0</div>
+</div>
+<div class="glass-card rounded-2xl p-4">
+<div class="text-xs text-stone-500">બાકી ઓર્ડર (Pending)</div>
+<div id="kpi-pending-orders" class="text-2xl font-bold text-amber-600 mt-1">0</div>
+</div>
+<div class="glass-card rounded-2xl p-4">
+<div class="text-xs text-stone-500">કુલ ઓર્ડર મૂલ્ય (₹)</div>
+<div id="kpi-total-revenue" class="text-2xl font-bold text-emerald-950 mt-1">₹0</div>
+</div>
+</section>
+​<!-- Navigation Tabs -->
+<div class="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+<button type="button" data-tab="products" class="tab-btn rounded-xl px-4 py-2 text-sm font-semibold bg-emerald-800 text-white cursor-pointer">
+ઉત્પાદનો (Products)
+</button>
+<button type="button" data-tab="orders" class="tab-btn rounded-xl px-4 py-2 text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 cursor-pointer">
+ઓર્ડર અને પૂછપરછ (Orders)
+</button>
+<button type="button" data-tab="api" class="tab-btn rounded-xl px-4 py-2 text-sm font-semibold bg-white text-stone-700 border border-stone-200 hover:bg-stone-50 cursor-pointer">
+Google Sheets API સેટઅપ
+</button>
+</div>
+​<!-- TAB 1: PRODUCTS -->
+<section id="tab-products" class="space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex flex-1 gap-2">
+<input id="product-search" type="text" placeholder="ઉત્પાદન શોધો (દા.ત. દૂધ, ઘી)..."
+class="w-full sm:max-w-xs rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+<select id="product-filter" class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none">
+<option value="all">બધા (All)</option>
+<option value="available">ઉપલબ્ધ (In Stock)</option>
+<option value="out">સ્ટોક નથી (Out of Stock)</option>
+</select>
+</div>
+<button type="button" id="open-add-product-btn" class="rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-sm font-semibold transition cursor-pointer shrink-0">
++ નવું ઉત્પાદન ઉમેરો
+</button>
+</div>
+​<div class="glass-card rounded-2xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-stone-100 text-stone-600 text-xs uppercase">
+<tr>
+<th class="px-4 py-3">ઉત્પાદનનું નામ</th>
+<th class="px-4 py-3">એકમ (Unit)</th>
+<th class="px-4 py-3">ભાવ (₹)</th>
+<th class="px-4 py-3">સ્થિતિ</th>
+<th class="px-4 py-3 text-right">ક્રિયા (Actions)</th>
+</tr>
+</thead>
+<tbody id="products-tbody" class="divide-y divide-stone-200 bg-white"></tbody>
+</table>
+</div>
+</div>
+</section>
+​<!-- TAB 2: ORDERS -->
+<section id="tab-orders" class="hidden space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<select id="order-filter" class="w-full sm:w-48 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none">
+<option value="all">બધા ઓર્ડર (All)</option>
+<option value="Pending">બાકી (Pending)</option>
+<option value="Delivered">પહોંચાડેલ (Delivered)</option>
+<option value="Cancelled">રદ (Cancelled)</option>
+</select>
+<button type="button" id="open-add-order-btn" class="rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-sm font-semibold transition cursor-pointer shrink-0">
++ નવો ઓર્ડર ઉમેરો
+</button>
+</div>
+​<div class="glass-card rounded-2xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-stone-100 text-stone-600 text-xs uppercase">
+<tr>
+<th class="px-4 py-3">ગ્રાહક</th>
+<th class="px-4 py-3">મોબાઈલ</th>
+<th class="px-4 py-3">ઉત્પાદન / જથ્થો</th>
+<th class="px-4 py-3">કુલ (₹)</th>
+<th class="px-4 py-3">સ્થિતિ</th>
+<th class="px-4 py-3 text-right">અપડેટ</th>
+</tr>
+</thead>
+<tbody id="orders-tbody" class="divide-y divide-stone-200 bg-white"></tbody>
+</table>
+</div>
+</div>
+</section>
+​<!-- TAB 3: GOOGLE SHEETS API SETUP -->
+<section id="tab-api" class="hidden space-y-5">
+<div class="glass-card rounded-2xl p-5 space-y-4">
+<div>
+<h2 class="text-base font-bold text-emerald-950">Google Sheets Web App API જોડો</h2>
+<p class="text-xs text-stone-600 mt-1">
+તમારી Google Sheet માં <strong>Extensions > Apps Script</strong> ખોલી નીચેનો કોડ પેસ્ટ કરો અને Web App તરીકે Deploy કરીને મળેલી URL અહીં સેવ કરો.
+</p>
+</div>
+​<form id="api-config-form" class="flex flex-col sm:flex-row gap-2">
+<input id="api-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
+class="flex-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-700 focus:outline-none" />
+<button type="submit" class="rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white px-5 py-2.5 text-sm font-semibold transition cursor-pointer shrink-0">
+URL સેવ કરો
+</button>
+<button type="button" id="clear-api-btn" class="rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 px-4 py-2.5 text-sm font-medium transition cursor-pointer shrink-0">
+દૂર કરો
+</button>
+</form>
+</div>
+​<div class="glass-card rounded-2xl p-5 space-y-3">
+<div class="flex items-center justify-between gap-2">
+<h3 class="text-sm font-bold text-emerald-950">Google Apps Script કોડ (Code.gs)</h3>
+<button type="button" id="copy-gas-btn" class="rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-1.5 text-xs font-semibold transition cursor-pointer">
+કોડ કોપી કરો
+</button>
+</div>
+<pre id="gas-code-block" class="rounded-xl bg-stone-900 text-emerald-100 p-4 text-xs overflow-x-auto leading-relaxed">function doGet(e) {
+var ss = SpreadsheetApp.getActiveSpreadsheet();
+var productsSheet = ss.getSheetByName("Products") || ss.insertSheet("Products");
+var ordersSheet = ss.getSheetByName("Orders") || ss.insertSheet("Orders");
+return ContentService.createTextOutput(JSON.stringify({
+status: "ok",
+products: sheetToObjects(productsSheet),
+orders: sheetToObjects(ordersSheet)
+})).setMimeType(ContentService.MimeType.JSON);
+}
+​function doPost(e) {
+var body = JSON.parse(e.postData.contents);
+var ss = SpreadsheetApp.getActiveSpreadsheet();
+if (body.action === "saveAll") {
+writeObjects(ss.getSheetByName("Products") || ss.insertSheet("Products"), ["id","name","unit","price","available"], body.products || []);
+writeObjects(ss.getSheetByName("Orders") || ss.insertSheet("Orders"), ["id","customer","phone","item","qty","total","status"], body.orders || []);
+}
+return ContentService.createTextOutput(JSON.stringify({ status: "saved" })).setMimeType(ContentService.MimeType.JSON);
+}
+​function sheetToObjects(sheet) {
+var data = sheet.getDataRange().getValues();
+if (data.length < 2) return [];
+var headers = data[0];
+return data.slice(1).map(function(row) {
+var obj = {};
+headers.forEach(function(h, i) { obj[h] = row[i]; });
+return obj;
+});
+}
+​function writeObjects(sheet, headers, items) {
+sheet.clearContents();
+var rows = [headers].concat(items.map(function(it) {
+return headers.map(function(h) { return it[h] !== undefined ? it[h] : ""; });
+}));
+sheet.getRange(1, 1, rows.length, headers.length).setValues(rows);
+}</pre>
+</div>
+</section>
+</div>
+</div>
+​<!-- PRODUCT MODAL -->
+<div id="product-modal" class="fixed inset-0 z-40 hidden bg-black/50 flex items-center justify-center p-4">
+<div class="bg-white rounded-2xl w-full max-w-md p-6 space-y-4 shadow-xl">
+<div class="flex items-center justify-between">
+<h3 id="product-modal-title" class="text-base font-bold text-emerald-950">ઉત્પાદન ઉમેરો</h3>
+<button type="button" id="close-product-modal" class="text-stone-400 hover:text-stone-700 text-lg font-bold cursor-pointer">&times;</button>
+</div>
+<form id="product-form" class="space-y-3">
+<input type="hidden" id="prod-id" />
+<div>
+<label class="block text-xs font-medium text-stone-700 mb-1">ઉત્પાદનનું નામ</label>
+<input id="prod-name" type="text" required placeholder="દા.ત. ગીર ગાયનું શુદ્ધ ઘી"
+class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-medium text-stone-700 mb-1">એકમ (Unit)</label>
+<input id="prod-unit" type="text" required placeholder="1 લિટર / 500 ગ્રામ"
+class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+</div>
+<div>
+<label class="block text-xs font-medium text-stone-700 mb-1">ભાવ (₹)</label>
+<input id="prod-price" type="number" min="0" step="1" required placeholder="90"
+class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+</div>
+</div>
+<label class="flex items-center gap-2 text-sm text-stone-700 pt-1">
+<input id="prod-available" type="checkbox" checked class="rounded border-stone-300 text-emerald-800 focus:ring-emerald-700" />
+સ્ટોકમાં ઉપલબ્ધ છે (In Stock)
+</label>
+<div class="flex justify-end gap-2 pt-2">
+<button type="button" id="cancel-product-modal" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 cursor-pointer">રદ કરો</button>
+<button type="submit" class="rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-sm font-semibold cursor-pointer">સેવ કરો</button>
+</div>
+</form>
+</div>
+</div>
+​<!-- ORDER MODAL -->
+<div id="order-modal" class="fixed inset-0 z-40 hidden bg-black/50 flex items-center justify-center p-4">
+<div class="bg-white rounded-2xl w-full max-w-md p-6 space-y-4 shadow-xl">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-bold text-emerald-950">નવો ઓર્ડર ઉમેરો</h3>
+<button type="button" id="close-order-modal" class="text-stone-400 hover:text-stone-700 text-lg font-bold cursor-pointer">&times;</button>
+</div>
+<form id="order-form" class="space-y-3">
+<div>
+<label class="block text-xs font-medium text-stone-700 mb-1">ગ્રાહકનું નામ</label>
+<input id="ord-customer" type="text" required placeholder="દા.ત. રમેશભાઈ પટેલ"
+class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+</div>
+<div>
+<label class="block text-xs font-medium text-stone-700 mb-1">મોબાઈલ નંબર</label>
+<input id="ord-phone" type="tel" required placeholder="9876543210"
+class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-medium text-stone-700 mb-1">ઉત્પાદન</label>
+<input id="ord-item" type="text" required placeholder="A2 ગીર ગાયનું દૂધ"
+class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+</div>
+<div>
+<label class="block text-xs font-medium text-stone-700 mb-1">જથ્થો</label>
+<input id="ord-qty" type="text" required placeholder="2 લિટર"
+class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-stone-700 mb-1">કુલ રકમ (₹)</label>
+<input id="ord-total" type="number" min="0" step="1" required placeholder="180"
+class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-emerald-700 focus:outline-none" />
+</div>
+<div class="flex justify-end gap-2 pt-2">
+<button type="button" id="cancel-order-modal" class="rounded-xl border border-stone-300 px-4 py-2 text-sm font-medium text-stone-700 cursor-pointer">રદ કરો</button>
+<button type="submit" class="rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 text-sm font-semibold cursor-pointer">ઉમેરો</button>
+</div>
+</form>
+</div>
+</div>
+​<script>
+// Change these credentials before deploying to GitHub Pages
+const ADMIN_CREDENTIALS = {
+username: 'admin',
+password: 'girdhara123'
+};
+​const STORAGE_KEY = 'girdhara_admin_state_v1';
+​const DEFAULT_STATE = {
+loggedIn: false,
+apiUrl: '',
+products: [
+{ id: 'p1', name: 'A2 ગીર ગાયનું તાજું દૂધ', unit: '1 લિટર', price: 90, available: true },
+{ id: 'p2', name: 'શુદ્ધ વલોણાનું દેશી ઘી', unit: '500 ગ્રામ', price: 1100, available: true },
+{ id: 'p3', name: 'તાજી દેશી છાશ (Buttermilk)', unit: '1 લિટર', price: 40, available: true },
+{ id: 'p4', name: 'તાજું મલાઈ પનીર', unit: '250 ગ્રામ', price: 130, available: false }
+],
+orders: [
+{ id: 'o1', customer: 'મહેશભાઈ ગોહિલ', phone: '9825011223', item: 'A2 ગીર ગાયનું તાજું દૂધ', qty: '2 લિટર', total: 180, status: 'Pending' },
+{ id: 'o2', customer: 'કેતનભાઈ પટેલ', phone: '9909044556', item: 'શુદ્ધ વલોણાનું દેશી ઘી', qty: '1 કિલો', total: 2200, status: 'Delivered' }
+]
+};
+​let state = loadState();
+let activeTab = 'products';
+​function loadState() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) {
+const parsed = JSON.parse(raw);
+return {
+...DEFAULT_STATE,
+...parsed,
+products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_STATE.products,
+orders: Array.isArray(parsed.orders) ? parsed.orders : DEFAULT_STATE.orders
+};
+}
+} catch (e) {}
+return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+​function saveState() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+} catch (e) {}
+}
+​function showToast(msg, type = 'success') {
+const el = document.getElementById('toast');
+el.textContent = msg;
+el.className = 'fixed bottom-5 right-5 z-50 max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg transition-all duration-300 ' +
+(type === 'error' ? 'bg-red-600' : 'bg-emerald-800');
+el.classList.remove('hidden');
+clearTimeout(showToast._t);
+showToast._t = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+​function escapeHtml(str) {
+return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+​function renderApp() {
+const loginView = document.getElementById('login-view');
+const dashView = document.getElementById('dashboard-view');
+​if (state.loggedIn) {
+loginView.classList.add('hidden');
+dashView.classList.remove('hidden');
+renderDashboard();
+} else {
+dashView.classList.add('hidden');
+loginView.classList.remove('hidden');
+}
+}
+​function renderDashboard() {
+// API badge
+const badge = document.getElementById('api-status-badge');
+const apiInput = document.getElementById('api-url-input');
+apiInput.value = state.apiUrl || '';
+badge.textContent = state.apiUrl ? 'Google Sheets API જોડાયેલ છે' : 'સ્થાનિક મોડ (Local Mode)';
+​// KPIs
+document.getElementById('kpi-total-products').textContent = state.products.length;
+document.getElementById('kpi-in-stock').textContent = state.products.filter(p => p.available).length;
+document.getElementById('kpi-pending-orders').textContent = state.orders.filter(o => o.status === 'Pending').length;
+const rev = state.orders
+.filter(o => o.status !== 'Cancelled')
+.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+document.getElementById('kpi-total-revenue').textContent = '₹' + rev.toLocaleString('en-IN');
+​renderProducts();
+renderOrders();
+updateTabUI();
+}
+​function updateTabUI() {
+['products', 'orders', 'api'].forEach(t => {
+document.getElementById('tab-' + t).classList.toggle('hidden', t !== activeTab);
+});
+document.querySelectorAll('.tab-btn').forEach(btn => {
+const isSelected = btn.dataset.tab === activeTab;
+btn.className = 'tab-btn rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer ' +
+(isSelected ? 'bg-emerald-800 text-white' : 'bg-white text-stone-700 border border-stone-200 hover:bg-stone-50');
+});
+}
+​function renderProducts() {
+const q = (document.getElementById('product-search').value || '').toLowerCase().trim();
+const filter = document.getElementById('product-filter').value;
+const tbody = document.getElementById('products-tbody');
+​const filtered = state.products.filter(p => {
+const matchesQ = !q || p.name.toLowerCase().includes(q) || p.unit.toLowerCase().includes(q);
+const matchesF = filter === 'all' || (filter === 'available' ? p.available : !p.available);
+return matchesQ && matchesF;
+});
+​if (!filtered.length) {
+tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-stone-400">કોઈ ઉત્પાદન મળ્યું નથી.</td></tr>';
+return;
+}
+​tbody.innerHTML = filtered.map(p => &lt;tr class=&quot;hover:bg-stone-50/70&quot;&gt; &lt;td class=&quot;px-4 py-3 font-medium text-stone-900&quot;&gt;${escapeHtml(p.name)}&lt;/td&gt; &lt;td class=&quot;px-4 py-3 text-stone-600&quot;&gt;${escapeHtml(p.unit)}&lt;/td&gt; &lt;td class=&quot;px-4 py-3 font-semibold text-emerald-900&quot;&gt;₹${Number(p.price).toLocaleString(&#39;en-IN&#39;)}&lt;/td&gt; &lt;td class=&quot;px-4 py-3&quot;&gt; &lt;button type=&quot;button&quot; data-action=&quot;toggle-stock&quot; data-id=&quot;${escapeHtml(p.id)}&quot; class=&quot;rounded-full px-2.5 py-0.5 text-xs font-semibold cursor-pointer ${p.available ? &#39;bg-emerald-100 text-emerald-800&#39; : &#39;bg-red-100 text-red-700&#39;}&quot;&gt; ${p.available ? &#39;ઉપલબ્ધ&#39; : &#39;સ્ટોક નથી&#39;} &lt;/button&gt; &lt;/td&gt; &lt;td class=&quot;px-4 py-3 text-right space-x-2 whitespace-nowrap&quot;&gt; &lt;button type=&quot;button&quot; data-action=&quot;edit-product&quot; data-id=&quot;${escapeHtml(p.id)}&quot; class=&quot;text-xs font-semibold text-emerald-800 hover:underline cursor-pointer&quot;&gt;ફેરફાર&lt;/button&gt; &lt;button type=&quot;button&quot; data-action=&quot;delete-product&quot; data-id=&quot;${escapeHtml(p.id)}&quot; class=&quot;text-xs font-semibold text-red-600 hover:underline cursor-pointer&quot;&gt;દૂર કરો&lt;/button&gt; &lt;/td&gt; &lt;/tr&gt;).join('');
+}
+​function renderOrders() {
+const filter = document.getElementById('order-filter').value;
+const tbody = document.getElementById('orders-tbody');
+​const filtered = state.orders.filter(o => filter === 'all' || o.status === filter);
+if (!filtered.length) {
+tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-stone-400">કોઈ ઓર્ડર મળ્યો નથી.</td></tr>';
+return;
+}
+​const statusBadge = {
+Pending: 'bg-amber-100 text-amber-800',
+Delivered: 'bg-emerald-100 text-emerald-800',
+Cancelled: 'bg-stone-200 text-stone-600'
+};
+​tbody.innerHTML = filtered.map(o => &lt;tr class=&quot;hover:bg-stone-50/70&quot;&gt; &lt;td class=&quot;px-4 py-3 font-medium text-stone-900&quot;&gt;${escapeHtml(o.customer)}&lt;/td&gt; &lt;td class=&quot;px-4 py-3 text-stone-600&quot;&gt;${escapeHtml(o.phone)}&lt;/td&gt; &lt;td class=&quot;px-4 py-3 text-stone-700&quot;&gt;${escapeHtml(o.item)} &lt;span class=&quot;text-xs text-stone-500&quot;&gt;(${escapeHtml(o.qty)})&lt;/span&gt;&lt;/td&gt; &lt;td class=&quot;px-4 py-3 font-semibold text-emerald-900&quot;&gt;₹${Number(o.total).toLocaleString(&#39;en-IN&#39;)}&lt;/td&gt; &lt;td class=&quot;px-4 py-3&quot;&gt; &lt;span class=&quot;rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusBadge[o.status] || &#39;bg-stone-100 text-stone-700&#39;}&quot;&gt;${escapeHtml(o.status)}&lt;/span&gt; &lt;/td&gt; &lt;td class=&quot;px-4 py-3 text-right whitespace-nowrap&quot;&gt; &lt;select data-action=&quot;order-status&quot; data-id=&quot;${escapeHtml(o.id)}&quot; class=&quot;rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs focus:outline-none&quot;&gt; &lt;option value=&quot;Pending&quot; ${o.status === &#39;Pending&#39; ? &#39;selected&#39; : &#39;&#39;}&gt;Pending&lt;/option&gt; &lt;option value=&quot;Delivered&quot; ${o.status === &#39;Delivered&#39; ? &#39;selected&#39; : &#39;&#39;}&gt;Delivered&lt;/option&gt; &lt;option value=&quot;Cancelled&quot; ${o.status === &#39;Cancelled&#39; ? &#39;selected&#39; : &#39;&#39;}&gt;Cancelled&lt;/option&gt; &lt;/select&gt; &lt;/td&gt; &lt;/tr&gt;).join('');
+}
+​async function syncWithGoogleSheets(mode = 'push') {
+if (!state.apiUrl) {
+showToast('પહેલા "Google Sheets API સેટઅપ" ટેબમાં Web App URL સેવ કરો.', 'error');
+activeTab = 'api';
+updateTabUI();
+return;
+}
+try {
+if (mode === 'pull') {
+const res = await fetch(state.apiUrl);
+const data = await res.json();
+if (Array.isArray(data.products) && data.products.length) {
+state.products = data.products.map(p => ({ ...p, available: p.available === true || p.available === 'TRUE' || p.available === 'true' }));
+}
+if (Array.isArray(data.orders) && data.orders.length) {
+state.orders = data.orders;
+}
+saveState();
+renderDashboard();
+showToast('Google Sheet માંથી ડેટા અપડેટ થયો!');
+} else {
+await fetch(state.apiUrl, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ action: 'saveAll', products: state.products, orders: state.orders })
+});
+showToast('ડેટા Google Sheet માં મોકલવામાં આવ્યો!');
+}
+} catch (err) {
+showToast('API કનેક્શનમાં ભૂલ આવી: ' + err.message, 'error');
+}
+}
+​// Event Listeners
+document.getElementById('toggle-password-btn').addEventListener('click', () => {
+const inp = document.getElementById('login-password');
+const btn = document.getElementById('toggle-password-btn');
+const isHidden = inp.type === 'password';
+inp.type = isHidden ? 'text' : 'password';
+btn.textContent = isHidden ? 'છુપાવો' : 'જુઓ';
+});
+​document.getElementById('login-form').addEventListener('submit', (e) => {
+e.preventDefault();
+const u = document.getElementById('login-username').value.trim();
+const p = document.getElementById('login-password').value;
+const errEl = document.getElementById('login-error');
+​if (u === ADMIN_CREDENTIALS.username && p === ADMIN_CREDENTIALS.password) {
+errEl.classList.add('hidden');
+state.loggedIn = true;
+saveState();
+renderApp();
+showToast('સ્વાગત છે, Admin!');
+} else {
+errEl.textContent = 'ખોટું Username અથવા Password. ફરી પ્રયાસ કરો.';
+errEl.classList.remove('hidden');
+}
+});
+​document.getElementById('logout-btn').addEventListener('click', () => {
+state.loggedIn = false;
+saveState();
+renderApp();
+showToast('તમે સફળતાપૂર્વક લોગઆઉટ થયા છો.');
+});
+​document.getElementById('sync-btn').addEventListener('click', () => syncWithGoogleSheets('push'));
+​document.querySelectorAll('.tab-btn').forEach(btn => {
+btn.addEventListener('click', () => {
+activeTab = btn.dataset.tab;
+updateTabUI();
+});
+});
+​document.getElementById('product-search').addEventListener('input', renderProducts);
+document.getElementById('product-filter').addEventListener('change', renderProducts);
+document.getElementById('order-filter').addEventListener('change', renderOrders);
+​// Product Modal
+const prodModal = document.getElementById('product-modal');
+function openProductModal(product = null) {
+document.getElementById('product-modal-title').textContent = product ? 'ઉત્પાદનમાં ફેરફાર કરો' : 'નવું ઉત્પાદન ઉમેરો';
+document.getElementById('prod-id').value = product ? product.id : '';
+document.getElementById('prod-name').value = product ? product.name : '';
+document.getElementById('prod-unit').value = product ? product.unit : '';
+document.getElementById('prod-price').value = product ? product.price : '';
+document.getElementById('prod-available').checked = product ? Boolean(product.available) : true;
+prodModal.classList.remove('hidden');
+}
+function closeProductModal() { prodModal.classList.add('hidden'); }
+​document.getElementById('open-add-product-btn').addEventListener('click', () => openProductModal(null));
+document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+document.getElementById('cancel-product-modal').addEventListener('click', closeProductModal);
+​document.getElementById('product-form').addEventListener('submit', (e) => {
+e.preventDefault();
+const id = document.getElementById('prod-id').value;
+const item = {
+id: id || 'p' + Date.now(),
+name: document.getElementById('prod-name').value.trim(),
+unit: document.getElementById('prod-unit').value.trim(),
+price: Number(document.getElementById('prod-price').value) || 0,
+available: document.getElementById('prod-available').checked
+};
+if (id) {
+state.products = state.products.map(p => p.id === id ? item : p);
+showToast('ઉત્પાદન અપડેટ થયું.');
+} else {
+state.products.unshift(item);
+showToast('નવું ઉત્પાદન ઉમેરાયું.');
+}
+saveState();
+closeProductModal();
+renderDashboard();
+});
+​document.getElementById('products-tbody').addEventListener('click', (e) => {
+const btn = e.target.closest('button[data-action]');
+if (!btn) return;
+const id = btn.dataset.id;
+const action = btn.dataset.action;
+​if (action === 'toggle-stock') {
+state.products = state.products.map(p => p.id === id ? { ...p, available: !p.available } : p);
+saveState();
+renderDashboard();
+} else if (action === 'edit-product') {
+const prod = state.products.find(p => p.id === id);
+if (prod) openProductModal(prod);
+} else if (action === 'delete-product') {
+state.products = state.products.filter(p => p.id !== id);
+saveState();
+renderDashboard();
+showToast('ઉત્પાદન દૂર કરવામાં આવ્યું.');
+}
+});
+​// Order Modal & Table Actions
+const orderModal = document.getElementById('order-modal');
+document.getElementById('open-add-order-btn').addEventListener('click', () => {
+document.getElementById('order-form').reset();
+orderModal.classList.remove('hidden');
+});
+document.getElementById('close-order-modal').addEventListener('click', () => orderModal.classList.add('hidden'));
+document.getElementById('cancel-order-modal').addEventListener('click', () => orderModal.classList.add('hidden'));
+​document.getElementById('order-form').addEventListener('submit', (e) => {
+e.preventDefault();
+state.orders.unshift({
+id: 'o' + Date.now(),
+customer: document.getElementById('ord-customer').value.trim(),
+phone: document.getElementById('ord-phone').value.trim(),
+item: document.getElementById('ord-item').value.trim(),
+qty: document.getElementById('ord-qty').value.trim(),
+total: Number(document.getElementById('ord-total').value) || 0,
+status: 'Pending'
+});
+saveState();
+orderModal.classList.add('hidden');
+renderDashboard();
+showToast('નવો ઓર્ડર ઉમેરાયો.');
+});
+​document.getElementById('orders-tbody').addEventListener('change', (e) => {
+const sel = e.target.closest('select[data-action="order-status"]');
+if (!sel) return;
+const id = sel.dataset.id;
+state.orders = state.orders.map(o => o.id === id ? { ...o, status: sel.value } : o);
+saveState();
+renderDashboard();
+showToast('ઓર્ડર સ્થિતિ અપડેટ થઈ.');
+});
+​// API Config
+document.getElementById('api-config-form').addEventListener('submit', (e) => {
+e.preventDefault();
+state.apiUrl = document.getElementById('api-url-input').value.trim();
+saveState();
+renderDashboard();
+showToast('API URL સેવ થઈ ગઈ!');
+});
+​document.getElementById('clear-api-btn').addEventListener('click', () => {
+state.apiUrl = '';
+saveState();
+renderDashboard();
+showToast('API URL દૂર કરવામાં આવી.');
+});
+​document.getElementById('copy-gas-btn').addEventListener('click', async () => {
+const code = document.getElementById('gas-code-block').textContent;
+try {
+await navigator.clipboard.writeText(code);
+showToast('Apps Script કોડ કોપી થયો!');
+} catch (e) {
+const ta = document.createElement('textarea');
+ta.value = code;
+document.body.appendChild(ta);
+ta.select();
+document.execCommand('copy');
+document.body.removeChild(ta);
+showToast('Apps Script કોડ કોપી થયો!');
+}
+});
+​renderApp();
+</script>
+</body>
+</html>

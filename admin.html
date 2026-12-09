@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Girdhara Natural – Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ed;color:#20352b;font-family:"Noto Sans Gujarati",sans-serif}
+header{background:#174b36;color:white;padding:14px 18px;display:flex;align-items:center;gap:12px}header img{width:52px;height:52px;object-fit:contain;background:white;border-radius:8px}main{max-width:850px;margin:25px auto;padding:0 14px}
+.panel{background:white;border:1px solid #e1e7dc;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px #00000008}
+h2{color:#174b36;margin-top:0}label{display:block;font-weight:700;margin:12px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid #cbd5c9;border-radius:9px;font:inherit;background:#fff}textarea{min-height:85px}
+button,.btn{border:0;border-radius:25px;padding:11px 18px;background:#174b36;color:white;font:inherit;font-weight:700;margin:12px 6px 0 0;cursor:pointer}
+button.secondary{background:#66756b}button.danger{background:#a3342b}.hidden{display:none}.item{border-top:1px solid #e5e9e1;padding:14px 0;display:flex;gap:14px;align-items:center}.item img{width:70px;height:70px;object-fit:cover;border-radius:9px}.item .info{flex:1}.msg{padding:10px;border-radius:8px;background:#eef4eb;margin:10px 0;white-space:pre-wrap}
+small{color:#66756b}
+</style></head><body>
+<header><img src="logo.png" alt="Logo"><div><b>Girdhara Natural</b><br><small style="color:#e2eee4">Admin Panel</small></div></header>
+<main>
+<section class="panel" id="loginPanel"><h2>Admin Login</h2><p>તમારા Firebase Authentication માં બનાવેલા Admin Email અને Password વડે Login કરો.</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn">Login</button><div id="loginMsg" class="msg hidden"></div></section>
+<section class="panel hidden" id="dashboard"><h2>ઉત્પાદન ઉમેરો / સુધારો</h2><div id="status" class="msg">Login સફળ.</div>
+<form id="productForm"><input type="hidden" id="productId">
+<label>ઉત્પાદનનું નામ *</label><input id="name" required placeholder="ઉત્પાદનનું નામ">
+<label>ભાવ (₹)</label><input id="price" type="text" placeholder="જેમ કે 250">
+<label>વિગત</label><textarea id="description" placeholder="ઉત્પાદનની માહિતી"></textarea>
+<label>ઉત્પાદનનો ફોટો</label><input id="photo" type="file" accept="image/*">
+<label><input id="active" type="checkbox" checked style="width:auto"> વેબસાઇટ પર બતાવો</label>
+<button type="submit" id="saveBtn">ઉત્પાદન સાચવો</button><button type="button" class="secondary" id="resetBtn">નવું ઉત્પાદન</button></form>
+<h2 style="margin-top:28px">ઉત્પાદનોની યાદી</h2><div id="items">લોડ થઈ રહ્યું છે...</div>
+<button class="secondary" id="logoutBtn">Logout</button></section>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,doc,updateDoc,deleteDoc,getDocs,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+const firebaseConfig={apiKey:"AIzaSyBKLTqxmtfnCFfLe-Ck1zdQObMPrfgWCQQ",authDomain:"girdhra-farm-dairy.firebaseapp.com",projectId:"girdhra-farm-dairy",storageBucket:"girdhra-farm-dairy.firebasestorage.app",messagingSenderId:"790112156842",appId:"1:790112156842:web:4031c7de4bdeb7716024d3",measurementId:"G-M1YCXSK21G"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id),loginPanel=$("loginPanel"),dashboard=$("dashboard");
+function message(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);message("loginMsg","Login સફળ.");}catch(e){message("loginMsg","Login થઈ શક્યું નથી: "+e.message)}};
+onAuthStateChanged(auth,user=>{loginPanel.classList.toggle("hidden",!!user);dashboard.classList.toggle("hidden",!user);if(user)loadProducts()});
+$("logoutBtn").onclick=()=>signOut(auth);
+$("resetBtn").onclick=()=>{$("productForm").reset();$("productId").value="";$("active").checked=true;$("saveBtn").textContent="ઉત્પાદન સાચવો"};
+$("productForm").onsubmit=async e=>{e.preventDefault();$("saveBtn").disabled=true;try{
+ let imageUrl="",file=$("photo").files[0],id=$("productId").value;
+ if(file){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const storageRef=ref(storage,"products/"+Date.now()+"_"+safe);await uploadBytes(storageRef,file);imageUrl=await getDownloadURL(storageRef)}
+ const data={name:$("name").value.trim(),price:$("price").value.trim(),description:$("description").value.trim(),active:$("active").checked,updatedAt:serverTimestamp()};
+ if(imageUrl)data.imageUrl=imageUrl;
+ if(id)await updateDoc(doc(db,"products",id),data);else{if(!imageUrl)data.imageUrl="";data.createdAt=serverTimestamp();await addDoc(collection(db,"products"),data)}
+ message("status","ઉત્પાદન સફળતાપૂર્વક સાચવાયું.");$("productForm").reset();$("productId").value="";$("active").checked=true;$("saveBtn").textContent="ઉત્પાદન સાચવો";await loadProducts();
+ }catch(err){message("status","ભૂલ: "+err.message)}finally{$("saveBtn").disabled=false}};
+async function loadProducts(){const host=$("items");host.textContent="લોડ થઈ રહ્યું છે...";try{const snap=await getDocs(collection(db,"products"));host.innerHTML="";
+ if(snap.empty){host.textContent="હજુ કોઈ ઉત્પાદન ઉમેર્યું નથી.";return}
+ snap.forEach(s=>{const p=s.data(),row=document.createElement("div");row.className="item";const img=document.createElement("img");img.src=p.imageUrl||"logo.png";const info=document.createElement("div");info.className="info";const title=document.createElement("b");title.textContent=p.name||"ઉત્પાદન";const detail=document.createElement("div");detail.textContent=(p.price?"₹ "+p.price+" • ":"")+(p.active===false?"છુપાવેલું":"દેખાય છે");info.append(title,detail);const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>{$("productId").value=s.id;$("name").value=p.name||"";$("price").value=p.price||"";$("description").value=p.description||"";$("active").checked=p.active!==false;$("saveBtn").textContent="ફેરફાર સાચવો";window.scrollTo({top:0,behavior:"smooth"})};const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=async()=>{if(confirm("આ ઉત્પાદન Delete કરવું છે?")){try{await deleteDoc(doc(db,"products",s.id));await loadProducts();message("status","ઉત્પાદન Delete થયું.")}catch(e){message("status","Delete ભૂલ: "+e.message)}}};row.append(img,info,edit,del);host.append(row)});
+ }catch(e){host.textContent="ઉત્પાદનો લોડ થયા નથી: "+e.message}}
+</script></body></html>

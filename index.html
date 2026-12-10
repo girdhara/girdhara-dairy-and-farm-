@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Girdhara Farm & Dairy, Dakana, Talaja, Bhavnagar. Healthy Farm • Pure Milk • Better Tomorrow.">
+  <meta name="theme-color" content="#174b36">
+  <title>Girdhara Farm & Dairy | ડકાણા, તળાજા</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#174b36;--green2:#236447;--deep:#103525;--gold:#c99a3b;--cream:#f7f4eb;--paper:#fffefa;--ink:#202820;--muted:#667268;--line:#e1e7dc;--shadow:0 14px 38px rgba(16,53,37,.10);--radius:22px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:"Noto Sans Gujarati",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1160px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,244,235,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand img{width:58px;height:58px;object-fit:contain;background:white;border:2px solid var(--gold);border-radius:50%;padding:3px}
+    .brand strong{display:block;color:var(--green);font:700 1.08rem "Playfair Display","Noto Sans Gujarati",serif;line-height:1.25}
+    .brand small{color:var(--muted);font-size:.78rem}
+    nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.9rem}
+    nav a:hover{color:var(--green2)}
+    .menu{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px;font-size:1.2rem}
+    .hero{padding:36px 0 22px}
+    .hero-wrap{background:linear-gradient(125deg,#174b36,#103525);color:white;border-radius:30px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;box-shadow:var(--shadow);overflow:hidden}
+    .eyebrow{display:inline-block;color:#f5dfad;background:#ffffff18;border:1px solid #ffffff40;border-radius:99px;padding:5px 13px;font-size:.82rem;margin-bottom:14px}
+    h1{font:800 clamp(2rem,4.3vw,3.35rem)/1.2 "Playfair Display","Noto Sans Gujarati",serif;margin-bottom:15px}
+    .hero p{color:#e5eee7;max-width:58ch;margin-bottom:22px}
+    .actions{display:flex;flex-wrap:wrap;gap:11px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:11px 19px;font-weight:700;transition:.2s;border:1px solid transparent}
+    .btn:hover{transform:translateY(-2px)}
+    .primary{background:#fff;color:var(--green)}
+    .outline{border-color:#ffffff8c;color:white}
+    .logo-panel{background:#fffdf5;border-radius:22px;padding:16px;text-align:center;color:var(--green);box-shadow:0 12px 30px #0002}
+    .logo-panel img{width:100%;max-height:290px;object-fit:contain}
+    .logo-panel strong{display:block;margin-top:7px}
+    section{padding:48px 0}
+    .section-head{margin-bottom:24px}
+    .kicker{color:var(--gold);font-weight:800;font-size:.82rem;letter-spacing:.04em}
+    h2{color:var(--green);font:700 clamp(1.55rem,3vw,2.25rem)/1.3 "Playfair Display","Noto Sans Gujarati",serif;margin:4px 0 7px}
+    .section-head p{color:var(--muted);max-width:68ch}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 5px 18px #163d2910}
+    .card .symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#eaf1e8;font-size:1.35rem;margin-bottom:12px}
+    .card h3{color:var(--green);font-size:1.08rem;margin-bottom:5px}
+    .card p{color:var(--muted);font-size:.93rem}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .photo{overflow:hidden;border-radius:18px;background:white;border:1px solid var(--line)}
+    .photo img{width:100%;height:190px;object-fit:cover;background:#eaf1e8}
+    .photo figcaption{padding:12px 15px;color:var(--green);font-weight:700}
+    .photo figcaption small{display:block;color:var(--muted);font-weight:400}
+    .social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .social{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;display:flex;align-items:center;gap:12px;font-weight:700;transition:.2s}
+    .social:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .social b{font-size:1.5rem}
+    .fb{color:#1877f2}.ig{color:#d62976}.yt{color:#e62117}.wa{color:#20a65a}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:start}
+    .contact-box,.form-box{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .details{list-style:none;display:grid;gap:12px;margin-top:14px}
+    .details strong{color:var(--green)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .field{display:grid;gap:5px}.field.full{grid-column:1/-1}
+    label{font-weight:700;font-size:.9rem}
+    input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #cbd6ca;border-radius:11px;background:#fffefa;color:var(--ink)}
+    input:focus,select:focus,textarea:focus{outline:2px solid #23644735;border-color:var(--green2)}
+    .form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+    .submit{background:var(--green);color:white;cursor:pointer;font:700 .95rem "Noto Sans Gujarati",sans-serif}
+    .note{font-size:.78rem;color:var(--muted)}
+    footer{background:var(--deep);color:#e5eee7;padding:28px 0;text-align:center}
+    footer .social-mini{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px 0}
+    footer a{text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:850px){.hero-wrap,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.social-grid{grid-template-columns:repeat(2,1fr)}.logo-panel img{max-height:250px}}
+    @media(max-width:700px){.menu{display:block}nav{display:none;position:absolute;top:78px;left:0;right:0;background:#fffefa;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:12px}nav.open{display:flex}.brand img{width:49px;height:49px}.brand strong{font-size:.96rem}.hero{padding-top:20px}.hero-wrap{border-radius:22px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}section{padding:36px 0}}
+    @media(max-width:390px){.social-grid{grid-template-columns:1fr}.brand small{font-size:.7rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Girdhara Farm and Dairy home">
+      <img src="assets/logo.webp" alt="Girdhara Farm & Dairy લોગો">
+      <span><strong>Girdhara Farm &amp; Dairy</strong><small>ડકાણા, તા. તળાજા, જિ. ભાવનગર</small></span>
+    </a>
+    <button class="menu" id="menuToggle" aria-label="મેનુ ખોલો" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#about">અમારા વિશે</a><a href="#gallery">ફોટો ગેલેરી</a><a href="#social">સોશિયલ મીડિયા</a><a href="#contact">સંપર્ક / પૂછપરછ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-wrap">
+        <div>
+          <span class="eyebrow">શુદ્ધ અને તાજું • ગ્રામીણ ખેતી અને ડેરી</span>
+          <h1>ગિરધારા ફાર્મ &amp; ડેરી</h1>
+          <p>કુદરત સાથે જોડાયેલું જીવન. અમારા ફાર્મ અને ડેરી વિશે માહિતી, સંપર્ક અને પૂછપરછ માટે આપનું સ્વાગત છે.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://wa.me/918690510852" target="_blank" rel="noopener">WhatsApp પર સંપર્ક કરો</a>
+            <a class="btn outline" href="#gallery">ફાર્મ ગેલેરી જુઓ</a>
+          </div>
+        </div>
+        <div class="logo-panel">
+          <img src="assets/logo.webp" alt="Girdhara Farm & Dairy — Healthy Farm, Pure Milk, Better Tomorrow">
+          <strong>Healthy Farm • Pure Milk • Better Tomorrow</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head"><span class="kicker">અમારી ઓળખ</span><h2>સ્વચ્છતા, પારદર્શિતા અને સ્થાનિક વિશ્વાસ</h2><p>ડકાણા અને તળાજા પંથક સાથે જોડાયેલું ફાર્મ અને ડેરી. માહિતી અથવા મુલાકાત માટે સીધો સંપર્ક કરી શકો છો.</p></div>
+      <div class="cards">
+        <article class="card"><div class="symbol">🌱</div><h3>ખેતી અને પ્રકૃતિ</h3><p>કુદરતી વાતાવરણ અને ખેતી સાથેનો અમારો સંબંધ.</p></article>
+        <article class="card"><div class="symbol">🐄</div><h3>ફાર્મ અને ડેરી</h3><p>ફાર્મ અને ડેરી સંબંધિત માહિતી માટે સંપર્ક કરો.</p></article>
+        <article class="card"><div class="symbol">🤝</div><h3>સ્થાનિક જોડાણ</h3><p>ડકાણા, તળાજા અને આસપાસના વિસ્તારના ગ્રાહકો માટે સરળ સંપર્ક વ્યવસ્થા.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head"><span class="kicker">ફોટો ગેલેરી</span><h2>ફાર્મ અને ડેરીની ઝલક</h2><p>તમારા પોતાના ફોટા GitHub ના assets ફોલ્ડરમાં photo1.jpg થી photo7.jpg નામે અપલોડ કરો; પછી અહીં દેખાશે.</p></div>
+      <div class="gallery">
+        <figure class="photo"><img src="assets/photo1.jpg" alt="ફાર્મ દ્રશ્ય ૧" onerror="this.style.display='none'"><figcaption>ફાર્મ દ્રશ્ય ૧<small>ફાર્મ પરિસર અને હરિયાળી</small></figcaption></figure>
+        <figure class="photo"><img src="assets/photo2.jpg" alt="ડેરી વિભાગ ૨" onerror="this.style.display='none'"><figcaption>ડેરી વિભાગ ૨<small>ડેરીની ઝલક</small></figcaption></figure>
+        <figure class="photo"><img src="assets/photo3.jpg" alt="ખેતી અને પાક ૩" onerror="this.style.display='none'"><figcaption>ખેતી અને પાક ૩<small>ખેતીનું વાતાવરણ</small></figcaption></figure>
+        <figure class="photo"><img src="assets/photo4.jpg" alt="ફાર્મ ઝલક ૪" onerror="this.style.display='none'"><figcaption>ફાર્મ ઝલક ૪<small>દૈનિક પ્રવૃત્તિઓ</small></figcaption></figure>
+        <figure class="photo"><img src="assets/photo5.jpg" alt="ડેરી ઝલક ૫" onerror="this.style.display='none'"><figcaption>ડેરી ઝલક ૫<small>ફાર્મની સંભાળ</small></figcaption></figure>
+        <figure class="photo"><img src="assets/photo6.jpg" alt="ફાર્મ ઝલક ૬" onerror="this.style.display='none'"><figcaption>ફાર્મ ઝલક ૬<small>ગ્રામીણ પ્રકૃતિ</small></figcaption></figure>
+        <figure class="photo"><img src="assets/photo7.jpg" alt="ફાર્મ ઝલક ૭" onerror="this.style.display='none'"><figcaption>ફાર્મ ઝલક ૭<small>અમારી વિશેષ ઝલક</small></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="container">
+      <div class="section-head"><span class="kicker">અમારી સાથે જોડાઓ</span><h2>સોશિયલ મીડિયા</h2><p>અમારા અપડેટ્સ, વીડિયો અને નવી માહિતી માટે સોશિયલ મીડિયા પર જોડાઓ.</p></div>
+      <div class="social-grid">
+        <a class="social" href="https://www.facebook.com/share/1FiNa6mr1c/" target="_blank" rel="noopener"><b class="fb">f</b><span>Facebook</span></a>
+        <a class="social" href="https://www.instagram.com/girdhara52/" target="_blank" rel="noopener"><b class="ig">◎</b><span>Instagram</span></a>
+        <a class="social" href="https://youtube.com/@girdharagujarat" target="_blank" rel="noopener"><b class="yt">▶</b><span>YouTube</span></a>
+        <a class="social" href="https://wa.me/918690510852" target="_blank" rel="noopener"><b class="wa">◉</b><span>WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head"><span class="kicker">સંપર્ક અને પૂછપરછ</span><h2>અમારો સંપર્ક કરો</h2><p>નીચેની વિગતો ભરીને WhatsApp દ્વારા પૂછપરછ મોકલી શકો છો.</p></div>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3 style="color:var(--green)">સંપર્ક માહિતી</h3>
+          <ul class="details">
+            <li><strong>નામ:</strong> Girdhara Farm &amp; Dairy</li>
+            <li><strong>સરનામું:</strong> ડકાણા, તા. તળાજા, જિ. ભાવનગર, ગુજરાત</li>
+            <li><strong>મોબાઇલ / WhatsApp:</strong> <a href="tel:+918690510852">8690510852</a></li>
+            <li><strong>સમય:</strong> સવારે ૭:૦૦ થી સાંજે ૭:૦૦</li>
+          </ul>
+          <p style="margin-top:18px"><a class="btn" style="background:#e8f3e9;color:var(--green)" href="https://wa.me/918690510852" target="_blank" rel="noopener">સીધો WhatsApp મેસેજ</a></p>
+        </div>
+        <form class="form-box" id="inquiryForm">
+          <div class="form-grid">
+            <div class="field"><label for="customerName">તમારું નામ *</label><input id="customerName" required placeholder="પૂરું નામ લખો"></div>
+            <div class="field"><label for="customerPhone">મોબાઇલ નંબર *</label><input id="customerPhone" type="tel" inputmode="numeric" pattern="[0-9+\s-]{10,15}" required placeholder="મોબાઇલ નંબર"></div>
+            <div class="field full"><label for="inquiryType">વિષય / પ્રકાર</label><select id="inquiryType"><option>ઓર્ડર પૂછપરછ</option><option>ડેરી / ફાર્મ માહિતી</option><option>મુલાકાત માટે સમય</option><option>અન્ય પૂછપરછ</option></select></div>
+            <div class="field full"><label for="message">સંદેશ / વિગત</label><textarea id="message" rows="4" placeholder="તમારો પ્રશ્ન અથવા જરૂરિયાત લખો..."></textarea></div>
+          </div>
+          <div class="form-actions"><button class="btn submit" type="submit">WhatsApp પર મોકલો</button><span class="note">સબમિટ કરતાં WhatsApp માં મેસેજ તૈયાર થશે.</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Girdhara Farm &amp; Dairy</strong>
+    <div class="social-mini"><a href="https://www.facebook.com/share/1FiNa6mr1c/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/girdhara52/" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@girdharagujarat" target="_blank" rel="noopener">YouTube</a><a href="https://wa.me/918690510852" target="_blank" rel="noopener">WhatsApp</a></div>
+    <small>© <span id="year"></span> Girdhara Farm &amp; Dairy — ડકાણા, તળાજા, ભાવનગર. સર્વાધિકાર સુરક્ષિત.</small>
+  </div>
+</footer>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const menuToggle = document.getElementById("menuToggle");
+  const mainNav = document.getElementById("mainNav");
+  menuToggle.addEventListener("click", () => {
+    const opened = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(opened));
+  });
+  mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }));
+  document.getElementById("inquiryForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const type = document.getElementById("inquiryType").value;
+    const message = document.getElementById("message").value.trim();
+    const body = `નમસ્તે Girdhara Farm & Dairy,\nનામ: ${name}\nમોબાઇલ: ${phone}\nવિષય: ${type}\nવિગત: ${message || "-"}`;
+    window.open(`https://wa.me/918690510852?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
+  });
+</script>
+</body>
+</html>

@@ -2,6 +2,134 @@
 <html lang="gu">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174b36"><title>Girdhara Admin Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#21352a;font-family:Arial,sans-serif}.wrap{max-width:980px;margin:auto;padding:18px}.head,.panel{background:#fff;border-radius:14px;padding:20px;margin:14px 0;box-shadow:0 5px 20px #173c2910}h1,h2{color:#174b36;margin:0 0 12px}p{line-height:1.55;color:#5c6b61}label{display:block;font-weight:600;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5cc;border-radius:8px;font-size:16px;background:#fff}textarea{min-height:85px}button{border:0;border-radius:8px;padding:12px 16px;background:#174b36;color:#fff;font-weight:700;font-size:15px;cursor:pointer;margin:8px 6px 0 0}button.secondary{background:#64756a}button.danger{background:#a52c25}button:disabled{opacity:.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.item{border:1px solid #e0e7df;border-radius:10px;padding:12px;margin:10px 0}.item img{width:100%;max-height:190px;object-fit:cover;border-radius:8px}.muted{font-size:13px;color:#68766d}#app{display:none}#msg,#loginMsg{white-space:pre-wrap;margin-top:12px}.err{color:#b3261e}.ok{color:#176b37}.tabs{display:flex;flex-wrap:wrap;gap:5px}.tabs button{background:#dce8df;color:#174b36}.tabs button.active{background:#174b36;color:#fff}.hidden{display:none}
+</style></head>
+<body><div class="wrap">
+<section class="head"><h1>Girdhara Farm & Dairy</h1><p>Admin Panel — પ્રોડક્ટ અને ગેલેરી મેનેજમેન્ટ</p></section>
+<section class="panel" id="login">
+<h2>Admin Login</h2><form id="loginForm">
+<label>ઈમેલ</label><input id="email" type="email" autocomplete="username" required>
+<label>પાસવર્ડ</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="loginBtn">લોગિન કરો</button></form><div id="loginMsg"></div>
+</section>
+<main id="app">
+<section class="panel"><div class="grid"><div><b id="signedEmail"></b><p class="muted">Admin તરીકે લોગિન છે.</p></div><div><button class="secondary" id="logoutBtn">લોગઆઉટ</button></div></div>
+<div class="tabs"><button class="active" data-tab="products">પ્રોડક્ટ મેનેજમેન્ટ</button><button data-tab="gallery">ગેલેરી મેનેજમેન્ટ</button></div><div id="msg"></div></section>
+<section class="panel" id="products">
+<h2>નવો પ્રોડક્ટ ઉમેરો</h2>
+<form id="productForm">
+<label>પ્રોડક્ટનું નામ *</label><input id="pName" required>
+<label>કેટેગરી</label><input id="pCategory" placeholder="જેમ કે દૂધ, ઘી, ખેતી પ્રોડક્ટ">
+<label>કિંમત</label><input id="pPrice" placeholder="જેમ કે ₹500">
+<label>વિગત</label><textarea id="pDescription"></textarea>
+<label>પ્રોડક્ટ ફોટો</label><input id="pImage" type="file" accept="image/*">
+<button id="saveProduct">પ્રોડક્ટ સેવ કરો</button>
+</form><h2 style="margin-top:26px">ઉમેરેલા પ્રોડક્ટ</h2><div id="productList">લોડ થઈ રહ્યા છે...</div>
+</section>
+<section class="panel hidden" id="gallery">
+<h2>ગેલેરીમાં ફોટો ઉમેરો</h2><form id="galleryForm">
+<label>ફોટો પસંદ કરો *</label><input id="gImage" type="file" accept="image/*" required>
+<label>ફોટાનું નામ / કેપ્શન</label><input id="gCaption" placeholder="ફોટાનું ટૂંકું વર્ણન">
+<button id="saveGallery">ગેલેરીમાં ઉમેરો</button>
+</form><h2 style="margin-top:26px">ગેલેરી ફોટા</h2><div id="galleryList">લોડ થઈ રહ્યા છે...</div>
+</section>
+</main></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
+
+const firebaseConfig = {
+ apiKey:"AIzaSyBKLTqxmtfnCFfLe-Ck1zdQObMPrfgWCQQ",
+ authDomain:"girdhra-farm-dairy.firebaseapp.com",
+ projectId:"girdhra-farm-dairy",
+ storageBucket:"girdhra-farm-dairy.firebasestorage.app",
+ messagingSenderId:"790112156842",
+ appId:"1:790112156842:web:4031c7de4bdeb7716024d3",
+ measurementId:"G-M1YCXSK21G"
+};
+const ADMIN_EMAIL="hareshdabhi402@gmail.com";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id), msg=$("msg");
+function status(text,ok=false){msg.className=ok?"ok":"err";msg.textContent=text}
+function safeName(s){return s.replace(/[^a-zA-Z0-9._-]/g,"_")}
+async function uploadImage(file,folder){
+ if(!file)return "";
+ if(!file.type.startsWith("image/"))throw new Error("કૃપા કરીને image ફાઇલ પસંદ કરો.");
+ const path=folder+"/"+Date.now()+"_"+safeName(file.name);
+ const storageRef=ref(storage,path);await uploadBytes(storageRef,file);return {url:await getDownloadURL(storageRef),path};
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginMsg").textContent="";
+ const email=$("email").value.trim().toLowerCase();
+ if(email!==ADMIN_EMAIL){$("loginMsg").textContent="આ ઈમેલને Admin પરવાનગી નથી.";return;}
+ $("loginBtn").disabled=true;
+ try{await signInWithEmailAndPassword(auth,email,$("password").value)}
+ catch(err){$("loginMsg").textContent="લોગિન નિષ્ફળ: "+err.message}
+ finally{$("loginBtn").disabled=false}
+});
+onAuthStateChanged(auth,async user=>{
+ if(user&&user.email?.toLowerCase()===ADMIN_EMAIL){$("login").style.display="none";$("app").style.display="block";$("signedEmail").textContent=user.email;await loadProducts();await loadGallery()}
+ else{if(user)await signOut(auth);$("app").style.display="none";$("login").style.display="block"}
+});
+$("logoutBtn").onclick=()=>signOut(auth);
+document.querySelectorAll("[data-tab]").forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b===btn));
+ $("products").classList.toggle("hidden",btn.dataset.tab!=="products");
+ $("gallery").classList.toggle("hidden",btn.dataset.tab!=="gallery");
+});
+$("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("saveProduct").disabled=true;
+ try{
+  const image=await uploadImage($("pImage").files[0],"products");
+  await addDoc(collection(db,"products"),{name:$("pName").value.trim(),category:$("pCategory").value.trim(),price:$("pPrice").value.trim(),description:$("pDescription").value.trim(),imageUrl:image?.url||"",imagePath:image?.path||"",createdAt:serverTimestamp()});
+  e.target.reset();status("પ્રોડક્ટ સફળતાપૂર્વક સેવ થયો.",true);await loadProducts();
+ }catch(err){status("પ્રોડક્ટ સેવ ન થયો: "+err.message)}
+ finally{$("saveProduct").disabled=false}
+});
+$("galleryForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("saveGallery").disabled=true;
+ try{
+  const file=$("gImage").files[0];if(!file)throw new Error("ફોટો પસંદ કરો.");
+  const image=await uploadImage(file,"gallery");
+  await addDoc(collection(db,"gallery"),{caption:$("gCaption").value.trim(),imageUrl:image.url,imagePath:image.path,createdAt:serverTimestamp()});
+  e.target.reset();status("ફોટો ગેલેરીમાં ઉમેરાયો.",true);await loadGallery();
+ }catch(err){status("ફોટો અપલોડ ન થયો: "+err.message)}
+ finally{$("saveGallery").disabled=false}
+});
+async function removeRecord(collectionName,id,data){
+ if(!confirm("આ રેકોર્ડ કાયમી ડિલીટ કરવો છે?"))return;
+ try{await deleteDoc(doc(db,collectionName,id));if(data.imagePath)await deleteObject(ref(storage,data.imagePath)).catch(()=>{});status("ડિલીટ થયું.",true);collectionName==="products"?await loadProducts():await loadGallery()}
+ catch(err){status("ડિલીટ થઈ શક્યું નથી: "+err.message)}
+}
+async function loadProducts(){
+ try{const snap=await getDocs(collection(db,"products"));$("productList").innerHTML="";
+ if(snap.empty){$("productList").textContent="હજુ કોઈ પ્રોડક્ટ ઉમેરેલો નથી.";return}
+ snap.forEach(d=>{const x=d.data(),el=document.createElement("article");el.className="item";
+ const title=document.createElement("b");title.textContent=x.name||"પ્રોડક્ટ";
+ const detail=document.createElement("p");detail.textContent=[x.category,x.price,x.description].filter(Boolean).join(" • ");
+ el.append(title,detail);if(x.imageUrl){const im=document.createElement("img");im.src=x.imageUrl;im.alt=x.name||"Product";el.append(im)}
+ const del=document.createElement("button");del.className="danger";del.textContent="ડિલીટ";del.onclick=()=>removeRecord("products",d.id,x);el.append(del);$("productList").append(el);
+ });
+ }catch(err){$("productList").textContent="પ્રોડક્ટ લોડ થયા નથી: "+err.message}
+}
+async function loadGallery(){
+ try{const snap=await getDocs(collection(db,"gallery"));$("galleryList").innerHTML="";
+ if(snap.empty){$("galleryList").textContent="હજુ કોઈ ફોટો ઉમેરેલો નથી.";return}
+ snap.forEach(d=>{const x=d.data(),el=document.createElement("article");el.className="item";
+ if(x.imageUrl){const im=document.createElement("img");im.src=x.imageUrl;im.alt=x.caption||"Gallery";el.append(im)}
+ const cap=document.createElement("p");cap.textContent=x.caption||"ફોટો";el.append(cap);
+ const del=document.createElement("button");del.className="danger";del.textContent="ડિલીટ";del.onclick=()=>removeRecord("gallery",d.id,x);el.append(del);$("galleryList").append(el);
+ });
+ }catch(err){$("galleryList").textContent="ગેલેરી લોડ થઈ નથી: "+err.message}
+}
+</script></body></html> html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#174b36"><title>Admin Login | Girdhara Farm & Dairy</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f4f2e8;color:#20352a;font-family:Arial,sans-serif}.card{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:28px;box-shadow:0 12px 40px #173c2920}h1{margin:0 0 8px;color:#174b36;font-size:25px}p{line-height:1.6;color:#5e6b62}label{display:block;margin:18px 0 7px;font-weight:600}input{width:100%;padding:13px;border:1px solid #ccd6ce;border-radius:9px;font-size:16px}button{width:100%;margin-top:20px;padding:14px;border:0;border-radius:9px;background:#174b36;color:#fff;font-size:16px;font-weight:700;cursor:pointer}button:disabled{opacity:.65}#message{margin-top:15px;font-size:14px;white-space:pre-wrap}.error{color:#b3261e}#dashboard{display:none}.small{font-size:13px}

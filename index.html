@@ -55,7 +55,12 @@
   <div class="about-grid"><div class="about-panel"><h3>ગિરધારા ફાર્મ & ડેરી</h3><p>ડાકાણા, તળાજા, ભાવનગર, ગુજરાત સ્થિત ગિરધારા ફાર્મ & ડેરીમાં ગ્રામ્ય જીવન, ખેતી અને ડેરી ક્ષેત્ર પ્રત્યેનો પ્રેમ અને વિશ્વાસ અમારી ઓળખ છે.</p><p>અમારો હેતુ કુદરત સાથે જોડાઈને સ્વસ્થ અને સમૃદ્ધ આવતીકાલ તરફ આગળ વધવાનો છે.</p></div>
   <div class="feature-row"><div class="feature">🌱<br>કુદરતી ખેતી</div><div class="feature">🐄<br>પશુપાલન અને ડેરી</div><div class="feature">🌾<br>ખેડૂત જીવન</div></div></div>
 </div></section>
-<section id="products" style="background:#f0f2e9"><div class="wrap"><div class="section-head"><h2>અમારી પ્રોડક્ટ્સ</h2><p>અમારી ઉપલબ્ધ પ્રોડક્ટ્સની માહિતી અહીં જુઓ.</p></div><div class="product-grid" id="productList"><div class="empty">પ્રોડક્ટ્સ ટૂંક સમયમાં અહીં દેખાશે.</div></div></div></section>
+<section id="products" style="background:#f0f2e9"><div class="wrap"><div class="section-head"><h2>અમારી પ્રોડક્ટ્સ</h2><p>ફાર્મના દૂધ, ડેરી અને તાજા ખેતી ઉત્પાદનો.</p></div><div class="product-grid" id="productList">
+  <article class="product"><img loading="lazy" src="assets/products/milk.webp" alt="ગિરધારા ફાર્મનું તાજું દૂધ"><div class="product-body"><h3>તાજું દૂધ</h3><p class="muted">રોજિંદા ઉપયોગ માટે ફાર્મનું દૂધ.</p></div></article>
+  <article class="product"><img loading="lazy" src="assets/gallery/buttermilk.webp" alt="માટીના વાસણમાં છાશ"><div class="product-body"><h3>છાશ</h3><p class="muted">તાજગીભરી અને સ્વાદિષ્ટ ડેરી પ્રોડક્ટ.</p></div></article>
+  <article class="product"><img loading="lazy" src="ice-cream.webp" alt="વિવિધ સ્વાદની આઈસ્ક્રીમ"><div class="product-body"><h3>આઈસ્ક્રીમ</h3><p class="muted">દૂધની મીઠી અને ઠંડી મજા.</p></div></article>
+  <article class="product"><img loading="lazy" src="assets/products/mixed-vegetables.webp" alt="ફાર્મનાં તાજાં શાકભાજી"><div class="product-body"><h3>તાજાં શાકભાજી</h3><p class="muted">ખેતરમાંથી મળતાં ઋતુસર શાકભાજી.</p></div></article>
+</div></div></section>
 <section id="gallery"><div class="wrap"><div class="section-head"><h2>ફોટો ગેલેરી</h2><p>ગિર ગાય અને વાછરડી</p></div><div class="photo-grid" id="galleryList"><div class="empty">ફોટા ટૂંક સમયમાં અહીં દેખાશે.</div></div></div></section>
 <section id="social" style="background:#f0f2e9"><div class="wrap"><div class="section-head"><h2>અમારી સાથે જોડાઓ</h2><p>સોશિયલ મીડિયા પર ગિરધારા ફાર્મ & ડેરીને ફોલો કરો.</p></div>
   <div class="socials"><a href="https://www.facebook.com/share/1FiNa6mr1c/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/girdhara52/" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@girdharagujarat?si=-ksbXj8Div9viMcm" target="_blank" rel="noopener">YouTube</a></div>
@@ -84,8 +89,9 @@
   const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   async function loadCollection(name, target, type) {
     const el = document.getElementById(target);
+    const localProducts = type === "product" ? el.innerHTML : "";
     const localGallery = type === "gallery" ? `
-      <article class="photo"><img loading="lazy" src="assets/gallery/dairy-products.webp" alt="Girdhara Farm & Dairy milk products"><div class="caption">Girdhara Farm &amp; Dairy – Dairy Products</div></article>
+      <article class="photo"><img loading="lazy" src="assets/products/milk.webp" alt="ગિરધારા ફાર્મ & ડેરીના દૂધ ઉત્પાદનો"><div class="caption">ગિરધારા ફાર્મ &amp; ડેરી – દૂધ ઉત્પાદનો</div></article>
       <article class="photo"><img loading="lazy" src="jafarabadi-buffalo.webp" alt="જાફરાબાદી ભૂસો"><div class="caption">જાફરાબાદી ભૂસો</div></article>` : "";
     try {
       const snap = await getDocs(query(collection(db, name), orderBy("createdAt", "desc")));
@@ -95,10 +101,11 @@
         if (type === "product") return `<article class="product"><img loading="lazy" src="${safe(d.imageUrl)}" alt="${safe(d.title)}"><div class="product-body"><h3>${safe(d.title || "પ્રોડક્ટ")}</h3><p class="muted">${safe(d.description || "")}</p>${d.price ? `<strong>${safe(d.price)}</strong>` : ""}</div></article>`;
         return `<article class="photo"><img loading="lazy" src="${safe(d.imageUrl)}" alt="${safe(d.caption || "ફાર્મ ફોટો")}"><div class="caption">${safe(d.caption || "ગિરધારા ફાર્મ & ડેરી")}</div></article>`;
       }).join("");
-      el.innerHTML = type === "gallery" ? localGallery + onlineCards : (onlineCards || `<div class="empty">હજુ કોઈ પ્રોડક્ટ ઉમેરવામાં આવી નથી.</div>`);
+      el.innerHTML = type === "gallery" ? localGallery + onlineCards : localProducts + onlineCards;
     } catch (e) {
       console.error(name, e);
-      el.innerHTML = type === "gallery" ? localGallery : `<div class="empty">માહિતી લોડ થઈ શકી નથી. Firebase Firestore Rules અને ${name} collection તપાસો.</div>`;
+      if (type === "gallery") el.innerHTML = localGallery;
+      else if (!localProducts) el.innerHTML = `<div class="empty">માહિતી લોડ થઈ શકી નથી. Firebase Firestore Rules અને ${name} collection તપાસો.</div>`;
     }
   }
   loadCollection("products", "productList", "product");

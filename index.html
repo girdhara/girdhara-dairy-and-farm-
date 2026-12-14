@@ -18,7 +18,7 @@
     .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
     .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:.2px}.brand-logo{width:78px;height:54px;flex:0 0 78px;display:block;object-fit:contain}.brand-name{display:flex;flex-direction:column;line-height:1.15}.brand-name small{font-size:10px;font-weight:500;letter-spacing:2px;color:#f3d28f;margin-top:5px}
     nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}nav a:hover{color:#f3d28f}
-    .hero{background:linear-gradient(110deg,#123d2dEE,#174b36B8),url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85") center/cover;color:white;padding:100px 0 110px}
+    .hero{background:linear-gradient(110deg,#123d2dEE,#174b36B8),url("jafarabadi-buffalo.webp") center 42%/cover;color:white;padding:100px 0 110px}
     .hero h1{font-size:clamp(34px,6vw,62px);line-height:1.2;margin:0 0 16px;max-width:780px}.hero p{font-size:19px;max-width:650px;margin:0 0 28px}
     .eyebrow{color:#f3d28f;font-weight:700;letter-spacing:1px}.btn{display:inline-block;background:var(--gold);color:#1c3327;padding:12px 22px;border-radius:30px;font-weight:700;margin:5px 8px 5px 0}.btn.outline{background:transparent;border:1px solid white;color:white}
     section{padding:68px 0}.section-head{text-align:center;margin:0 auto 34px;max-width:720px}.section-head h2{color:var(--green);font-size:clamp(27px,4vw,38px);margin:0 0 8px}.section-head p{margin:0;color:#647268}
@@ -86,7 +86,7 @@
     const el = document.getElementById(target);
     const localGallery = type === "gallery" ? `
       <article class="photo"><img loading="lazy" src="assets/gallery/dairy-products.webp" alt="Girdhara Farm & Dairy milk products"><div class="caption">Girdhara Farm &amp; Dairy – Dairy Products</div></article>
-      <article class="photo"><img loading="lazy" src="assets/products/gir-cow.webp" alt="ગિર ગાય અને વાછરડી"><div class="caption">ગિર ગાય અને વાછરડી</div></article>` : "";
+      <article class="photo"><img loading="lazy" src="jafarabadi-buffalo.webp" alt="જાફરાબાદી ભૂસો"><div class="caption">જાફરાબાદી ભૂસો</div></article>` : "";
     try {
       const snap = await getDocs(query(collection(db, name), orderBy("createdAt", "desc")));
       const onlineCards = snap.docs.map(doc => {
